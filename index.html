@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABOA Content Trend Spotter</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.7/dist/umd/supabase.js"></script>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <h1><i class="fas fa-chart-line"></i> ABOA</h1>
+                    <span>Content Trend Spotter</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Bu Ay Viral Olacak <span class="highlight">5 Konu</span></h1>
+                    <p>AI destekli analiz ile gelecek 30 günün en popüler trendlerini keşfedin</p>
+                    
+                    <!-- Trend Search -->
+                    <div class="trend-search">
+                        <div class="search-tabs">
+                            <button class="tab-btn active" data-mode="general">
+                                <i class="fas fa-chart-line"></i> Genel Trendler
+                            </button>
+                            <button class="tab-btn" data-mode="specific">
+                                <i class="fas fa-search"></i> Spesifik Analiz
+                            </button>
+                        </div>
+                        
+                        <div class="search-content">
+                            <!-- General Mode -->
+                            <div id="generalMode" class="search-mode active">
+                                <button id="getTrends" class="cta-button">
+                                    <i class="fas fa-rocket"></i> Trendleri Keşfet
+                                </button>
+                            </div>
+                            
+                            <!-- Specific Mode -->
+                            <div id="specificMode" class="search-mode">
+                                <div class="specific-search">
+                                    <input type="text" id="topicInput" placeholder='Örn: "komik ai video", "sustainable fashion", "remote work tools"' maxlength="100">
+                                    <button id="analyzeSpecific" class="cta-button">
+                                        <i class="fas fa-brain"></i> AI Analizi Yap
+                                    </button>
+                                </div>
+                                <div class="search-examples">
+                                    <span>Örnekler:</span>
+                                    <button class="example-btn" onclick="setExample('komik ai video')">Komik AI Video</button>
+                                    <button class="example-btn" onclick="setExample('sürdürülebilir moda')">Sürdürülebilir Moda</button>
+                                    <button class="example-btn" onclick="setExample('uzaktan çalışma araçları')">Remote Work</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trends Section -->
+        <section class="trends-section" id="trendsSection" style="display: none;">
+            <div class="container">
+                <!-- Analytics Header -->
+                <div class="analytics-header">
+                    <div class="analytics-item">
+                        <div class="analytics-number">2.4M+</div>
+                        <div class="analytics-label">Veri Noktası</div>
+                    </div>
+                    <div class="analytics-item">
+                        <div class="analytics-number">95%</div>
+                        <div class="analytics-label">Doğruluk Oranı</div>
+                    </div>
+                    <div class="analytics-item">
+                        <div class="analytics-number">6</div>
+                        <div class="analytics-label">Platform</div>
+                    </div>
+                    <div class="analytics-item">
+                        <div class="analytics-number">24/7</div>
+                        <div class="analytics-label">AI Analiz</div>
+                    </div>
+                </div>
+
+                <h2>🔥 Gelecek 30 Günün Viral Konuları</h2>
+                <p class="trends-subtitle">GPT-4 + Gemini Pro ile analiz edilen veriler</p>
+                
+                <div class="trends-grid" id="trendsGrid">
+                    <!-- Trends will be loaded here -->
+                </div>
+                
+                <!-- Share Section -->
+                <div class="share-section">
+                    <h3>🚀 Bu Analizi Paylaş</h3>
+                    <p>Paylaştığınız her rapor için 1 hafta ekstra erişim kazanın!</p>
+                    <div class="share-buttons">
+                        <button class="share-btn linkedin" onclick="shareToLinkedIn()">
+                            <i class="fab fa-linkedin"></i> LinkedIn'de Paylaş
+                        </button>
+                        <button class="share-btn twitter" onclick="shareToTwitter()">
+                            <i class="fab fa-twitter"></i> Twitter'da Paylaş
+                        </button>
+                        <button class="share-btn copy" onclick="copyLink()">
+                            <i class="fas fa-link"></i> Link Kopyala
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lead Magnet Section -->
+        <section class="lead-magnet">
+            <div class="container">
+                <div class="lead-content">
+                    <h2>📊 Haftalık Trend Raporları</h2>
+                    <p>Her hafta güncel trend analizlerini email adresinize gönderelim</p>
+                    <form id="subscribeForm" class="subscribe-form">
+                        <input type="email" id="email" placeholder="Email adresinizi girin" required>
+                        <button type="submit">
+                            <i class="fas fa-envelope"></i> Abone Ol
+                        </button>
+                    </form>
+                    <div id="subscribeMessage" class="subscribe-message"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <p>&copy; 2025 ABOA - AI Driven 360 Creative Agency</p>
+                <div class="social-links">
+                    <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
